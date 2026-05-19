@@ -1,0 +1,7 @@
+[build]
+builder = "nixpacks"
+
+[deploy]
+startCommand = "serve . --single --listen $PORT"
+healthcheckPath = "/"
+restartPolicyType = "on_failure"

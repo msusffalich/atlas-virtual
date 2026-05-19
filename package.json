@@ -1,0 +1,15 @@
+{
+  "name": "atlas-virtual",
+  "version": "1.0.0",
+  "description": "Atlas Virtual: El Pasaporte del Explorador — Match-3 puzzle game",
+  "scripts": {
+    "start": "serve . --single --listen $PORT",
+    "dev": "serve . --single --listen 5503"
+  },
+  "dependencies": {
+    "serve": "^14.2.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

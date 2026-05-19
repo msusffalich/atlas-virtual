@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Atlas Virtual: El Pasaporte del Explorador</title>
+  <meta name="description" content="Juego de puzzles match-3 de exploración mundial. Colecciona sellos de pasaporte visitando 30 países a través de 30 niveles desafiantes." />
+  <meta name="theme-color" content="#0d0b1e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════
+       SCREEN: MENU
+  ═══════════════════════════════════════════════════ -->
+  <div id="screen-menu" class="screen">
+    <div id="menu-compass" aria-hidden="true"></div>
+
+    <div class="menu-content">
+      <div id="menu-logo">
+        <h1 class="menu-title" data-i18n="title">Atlas Virtual</h1>
+        <p class="menu-subtitle" data-i18n="subtitle">El Pasaporte del Explorador</p>
+      </div>
+
+      <div id="lang-buttons" class="lang-row" aria-label="Idioma / Language / Langue">
+        <button class="lang-btn active" data-lang="es">ES</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="fr">FR</button>
+      </div>
+
+      <div class="menu-best-score-row">
+        <span class="menu-best-label" data-i18n="highScore">Mejor puntuación</span>
+        <span id="menu-best-score">0</span>
+      </div>
+
+      <nav class="menu-nav" aria-label="Menú principal">
+        <button id="btn-play" class="btn-primary" data-i18n="play">Explorar</button>
+        <button id="btn-passport" class="btn-secondary" data-i18n="passport">Mi Pasaporte</button>
+        <button id="btn-how" class="btn-ghost" data-i18n="howToPlay">Cómo Jugar</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       SCREEN: LEVELS
+  ═══════════════════════════════════════════════════ -->
+  <div id="screen-levels" class="screen hidden">
+    <header class="screen-header">
+      <button id="btn-back-levels" class="btn-back" aria-label="Volver">&#8592;</button>
+      <h2 data-i18n="selectLevel">Seleccionar Nivel</h2>
+    </header>
+    <div id="level-grid" class="level-grid" role="list"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       SCREEN: GAME
+  ═══════════════════════════════════════════════════ -->
+  <div id="screen-game" class="screen hidden">
+
+    <!-- HUD top bar -->
+    <div id="game-hud" class="game-hud" role="status" aria-live="polite">
+      <div class="hud-cell hud-left">
+        <div class="hud-label" data-i18n="score">Puntos</div>
+        <div id="hud-score" class="hud-value">0</div>
+      </div>
+
+      <div class="hud-cell hud-center">
+        <div id="hud-region" class="hud-region" aria-label="Región actual"></div>
+        <div id="hud-level" class="hud-level-badge">1</div>
+      </div>
+
+      <div class="hud-cell hud-right">
+        <div class="hud-label" id="hud-moves-label" data-i18n="moves">Movimientos</div>
+        <div id="hud-moves" class="hud-value">20</div>
+        <div id="hud-time" class="hud-time hidden">
+          <span id="hud-time-value">90</span>
+          <span class="hud-time-unit" data-i18n="seconds">s</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Targets bar -->
+    <div id="targets-bar" class="targets-bar" role="status" aria-label="Objetivos del nivel">
+      <div class="target-item">
+        <span class="target-icon">⭐</span>
+        <span data-i18n="targetScore">Puntuación</span>
+        <span id="target-score-val" class="target-val">1000</span>
+      </div>
+      <div id="target-obstacles-item" class="target-item hidden">
+        <span class="target-icon">⛰️</span>
+        <span data-i18n="targetClear">Despejar</span>
+        <span id="target-obstacles-val" class="target-val">0</span>
+      </div>
+    </div>
+
+    <!-- Grid area -->
+    <div id="game-grid-container" class="game-grid-container">
+      <div id="game-grid" class="game-grid" role="grid" aria-label="Tablero de juego"></div>
+      <div id="effects-layer" class="effects-layer" aria-hidden="true"></div>
+      <div id="center-message" class="center-message hidden" aria-live="assertive"></div>
+    </div>
+
+    <!-- Pause button -->
+    <div class="game-footer">
+      <button id="btn-pause" class="btn-pause" aria-label="Pausar">⏸</button>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       SCREEN: PAUSE
+  ═══════════════════════════════════════════════════ -->
+  <div id="screen-pause" class="screen screen-overlay hidden">
+    <div class="overlay-panel">
+      <h2 data-i18n="paused">Pausa</h2>
+      <nav class="overlay-nav">
+        <button id="btn-resume" class="btn-primary" data-i18n="resume">Continuar</button>
+        <button id="btn-restart-pause" class="btn-secondary" data-i18n="restart">Reiniciar</button>
+        <button id="btn-menu-pause" class="btn-ghost" data-i18n="mainMenu">Menú Principal</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       SCREEN: LEVEL COMPLETE
+  ═══════════════════════════════════════════════════ -->
+  <div id="screen-complete" class="screen screen-overlay hidden">
+    <div class="overlay-panel complete-panel">
+      <h2 data-i18n="levelComplete">¡Nivel Superado!</h2>
+
+      <!-- Star rating -->
+      <div id="complete-stars" class="complete-stars" aria-label="Estrellas obtenidas">
+        <span class="star" data-star="1">★</span>
+        <span class="star" data-star="2">★</span>
+        <span class="star" data-star="3">★</span>
+      </div>
+
+      <div class="complete-score-row">
+        <span class="complete-score-label" data-i18n="score">Puntos</span>
+        <span id="complete-score" class="complete-score">0</span>
+      </div>
+
+      <!-- Passport stamp reveal -->
+      <div id="passport-stamp-reveal" class="passport-stamp-reveal" aria-live="assertive">
+        <div id="stamp-new-badge" class="stamp-new-badge" data-i18n="newStamp">¡Nuevo Sello!</div>
+        <div id="stamp-flag" class="stamp-flag" aria-hidden="true">🗺️</div>
+        <div id="stamp-country-name" class="stamp-country-name">País</div>
+      </div>
+
+      <nav class="overlay-nav">
+        <button id="btn-view-country" class="btn-secondary" data-i18n="viewCountry">Ver País</button>
+        <button id="btn-next-level" class="btn-primary" data-i18n="nextLevel">Siguiente Nivel</button>
+        <button id="btn-levels-complete" class="btn-ghost" data-i18n="selectLevel">Elegir Nivel</button>
+        <button id="btn-menu-complete" class="btn-ghost" data-i18n="mainMenu">Menú Principal</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       SCREEN: LEVEL FAIL
+  ═══════════════════════════════════════════════════ -->
+  <div id="screen-fail" class="screen screen-overlay hidden">
+    <div class="overlay-panel fail-panel">
+      <div id="fail-icon" class="fail-icon" aria-hidden="true">🧭</div>
+      <h2 id="fail-level" class="fail-level">Nivel 1</h2>
+      <p id="fail-message" class="fail-message" data-i18n="levelFailed">El viaje no ha terminado…</p>
+
+      <nav class="overlay-nav">
+        <button id="btn-retry" class="btn-primary" data-i18n="tryAgain">Intentar de Nuevo</button>
+        <button id="btn-levels-fail" class="btn-secondary" data-i18n="selectLevel">Elegir Nivel</button>
+        <button id="btn-menu-fail" class="btn-ghost" data-i18n="mainMenu">Menú Principal</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       SCREEN: HOW TO PLAY
+  ═══════════════════════════════════════════════════ -->
+  <div id="screen-how" class="screen hidden">
+    <header class="screen-header">
+      <button id="btn-back-how" class="btn-back" aria-label="Volver">&#8592;</button>
+      <h2 data-i18n="howToPlay">Cómo Jugar</h2>
+    </header>
+    <div id="how-content" class="how-content"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       SCREEN: PASSPORT
+  ═══════════════════════════════════════════════════ -->
+  <div id="screen-passport" class="screen hidden">
+    <header class="screen-header">
+      <button id="btn-back-passport" class="btn-back" aria-label="Volver">&#8592;</button>
+      <h2 data-i18n="yourPassport">Mi Pasaporte</h2>
+    </header>
+    <div id="passport-tabs" class="passport-tabs" role="tablist" aria-label="Regiones del pasaporte"></div>
+    <div id="passport-content" class="passport-content" role="tabpanel"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       SCREEN: COUNTRY CARD
+  ═══════════════════════════════════════════════════ -->
+  <div id="screen-country" class="screen hidden">
+    <header class="screen-header">
+      <button id="btn-back-country" class="btn-back" aria-label="Volver">&#8592;</button>
+      <h2 data-i18n="countryCard">Tarjeta de País</h2>
+    </header>
+
+    <div class="country-card-body">
+      <div class="country-hero">
+        <div id="country-flag" class="country-flag" aria-hidden="true">🗺️</div>
+        <div class="country-header-text">
+          <h2 id="country-name" class="country-name">País</h2>
+          <p id="country-capital" class="country-capital"></p>
+          <p id="country-landmark" class="country-landmark"></p>
+        </div>
+      </div>
+
+      <div class="country-facts">
+        <div class="fact-block">
+          <span id="fact1-label" class="fact-label" data-i18n="fact1Label">Geografía</span>
+          <p id="country-fact1" class="fact-text"></p>
+        </div>
+        <div class="fact-block">
+          <span id="fact2-label" class="fact-label" data-i18n="fact2Label">Cultura</span>
+          <p id="country-fact2" class="fact-text"></p>
+        </div>
+        <div class="fact-block">
+          <span id="fact3-label" class="fact-label" data-i18n="fact3Label">Curiosidad</span>
+          <p id="country-fact3" class="fact-text"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       SCRIPTS — load order matters
+  ═══════════════════════════════════════════════════ -->
+  <script src="js/i18n.js"></script>
+  <script src="js/constants.js"></script>
+  <script src="js/atlas.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/grid.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
