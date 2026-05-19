@@ -263,6 +263,37 @@ class Game {
     document.addEventListener('keydown', this._keyHandler);
 
     this._startGamepadLoop();
+
+    // Resize / orientation
+    if (this._resizeHandler) {
+      window.removeEventListener('resize', this._resizeHandler);
+      window.removeEventListener('orientationchange', this._resizeHandler);
+    }
+    this._resizeHandler = () => {
+      if (!this.grid || this.state === 'idle') return;
+      clearTimeout(this._resizeTimer);
+      this._resizeTimer = setTimeout(() => this._recalcGridSize(), 120);
+    };
+    window.addEventListener('resize', this._resizeHandler);
+    window.addEventListener('orientationchange', this._resizeHandler);
+  }
+
+  _recalcGridSize() {
+    const gridDiv = document.getElementById('game-grid');
+    if (!gridDiv || !this.grid) return;
+    const size = this.grid.size;
+    const preferred = GRID_SIZES[size] || 66;
+    const maxByWidth  = Math.floor((window.innerWidth  - 28 - (size - 1) * 3) / size);
+    const maxByHeight = Math.floor((window.innerHeight - 130 - (size - 1) * 3) / size);
+    const cellPx = Math.max(20, Math.min(preferred, maxByWidth, maxByHeight));
+    gridDiv.style.gridTemplateColumns = `repeat(${size}, ${cellPx}px)`;
+    gridDiv.style.gridTemplateRows = `repeat(${size}, ${cellPx}px)`;
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        const el = this.cellEls[r]?.[c];
+        if (el) { el.style.width = cellPx + 'px'; el.style.height = cellPx + 'px'; }
+      }
+    }
   }
 
   handleCellClick(x, y) {
@@ -636,7 +667,7 @@ class Game {
     if (scoreEl) scoreEl.textContent = this.score.toLocaleString();
     if (movesEl) {
       if (this.levelConfig.timeLimit > 0) {
-        movesEl.textContent = this.timeLeft + t('seconds');
+        movesEl.textContent = this.timeLeft + ' ' + t('seconds');
       } else {
         movesEl.textContent = this.movesLeft;
       }
@@ -815,10 +846,16 @@ class Game {
     this.state = 'idle';
     clearInterval(this.timerInterval);
     clearTimeout(this.hintTimeout);
+    clearTimeout(this._resizeTimer);
     AudioEngine.stopAll();
     if (this._keyHandler) {
       document.removeEventListener('keydown', this._keyHandler);
       this._keyHandler = null;
+    }
+    if (this._resizeHandler) {
+      window.removeEventListener('resize', this._resizeHandler);
+      window.removeEventListener('orientationchange', this._resizeHandler);
+      this._resizeHandler = null;
     }
     this._stopGamepadLoop();
   }

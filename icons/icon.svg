@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#1a1735"/>
+      <stop offset="100%" stop-color="#0d0b1e"/>
+    </radialGradient>
+    <radialGradient id="brass" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#f4e4a8"/>
+      <stop offset="45%" stop-color="#c9a84c"/>
+      <stop offset="100%" stop-color="#7a6128"/>
+    </radialGradient>
+    <radialGradient id="globe" cx="40%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#3eb6b3"/>
+      <stop offset="60%" stop-color="#1a6b6b"/>
+      <stop offset="100%" stop-color="#0a3838"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <!-- Outer compass ring -->
+  <g transform="translate(256 256)" filter="url(#glow)">
+    <circle r="186" fill="none" stroke="url(#brass)" stroke-width="10"/>
+    <circle r="166" fill="url(#globe)"/>
+
+    <!-- Continents stylized -->
+    <g fill="#c9a84c" opacity="0.55">
+      <path d="M -90 -50 Q -60 -75 -30 -55 Q -10 -35 -35 -10 Q -60 5 -85 -15 Z"/>
+      <path d="M 10 -40 Q 40 -55 70 -35 Q 90 -10 65 15 Q 30 25 5 5 Z"/>
+      <path d="M -40 30 Q -10 25 25 45 Q 50 65 20 85 Q -20 90 -50 65 Z"/>
+      <path d="M 70 50 Q 95 55 100 75 Q 90 95 65 85 Z"/>
+    </g>
+
+    <!-- Compass cardinal needles -->
+    <g stroke="url(#brass)" stroke-width="3">
+      <line x1="0" y1="-180" x2="0" y2="-200"/>
+      <line x1="0" y1="180" x2="0" y2="200"/>
+      <line x1="-180" y1="0" x2="-200" y2="0"/>
+      <line x1="180" y1="0" x2="200" y2="0"/>
+    </g>
+
+    <!-- Compass diamond needle -->
+    <g>
+      <polygon points="0,-150 22,0 0,150 -22,0" fill="url(#brass)" stroke="#5a4418" stroke-width="2"/>
+      <polygon points="0,-150 22,0 0,0" fill="#f4e4a8"/>
+      <polygon points="0,150 22,0 0,0" fill="#7a6128"/>
+      <circle r="14" fill="#5a4418" stroke="#f4e4a8" stroke-width="3"/>
+    </g>
+
+    <!-- N marker -->
+    <text x="0" y="-156" font-family="Georgia, serif" font-size="28" font-weight="900"
+          text-anchor="middle" fill="#f4e4a8" stroke="#5a4418" stroke-width="1">N</text>
+  </g>
+</svg>

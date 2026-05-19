@@ -309,7 +309,21 @@ const I18N = {
   },
 };
 
-let currentLang = 'ES';
+const LANG_STORAGE_KEY = 'atlasvirtual_lang';
+
+function detectInitialLang() {
+  try {
+    const saved = localStorage.getItem(LANG_STORAGE_KEY);
+    if (saved && I18N[saved]) return saved;
+  } catch (e) {}
+  try {
+    const nav = (navigator.language || navigator.userLanguage || 'es').slice(0, 2).toUpperCase();
+    if (I18N[nav]) return nav;
+  } catch (e) {}
+  return 'ES';
+}
+
+let currentLang = detectInitialLang();
 
 function t(key, vars) {
   const lang = I18N[currentLang] || I18N.ES;
@@ -323,7 +337,13 @@ function t(key, vars) {
 }
 
 function setLang(lang) {
-  if (I18N[lang]) currentLang = lang;
+  if (!lang) return;
+  const normalized = String(lang).toUpperCase();
+  if (I18N[normalized]) {
+    currentLang = normalized;
+    try { localStorage.setItem(LANG_STORAGE_KEY, normalized); } catch (e) {}
+    try { document.documentElement.setAttribute('lang', normalized.toLowerCase()); } catch (e) {}
+  }
 }
 
 function getLang() {

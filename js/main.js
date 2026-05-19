@@ -147,14 +147,14 @@ function showPassportRegion(region) {
       stamp.innerHTML = `
         <div class="stamp-flag">${card.flag}</div>
         <div class="stamp-name">${getCountryName(countryId)}</div>
-        <div class="stamp-level">Niv. ${lvl.id}</div>
+        <div class="stamp-level">${t('level')} ${lvl.id}</div>
       `;
       stamp.style.setProperty('--stamp-color', card.color || '#c9a84c');
       stamp.addEventListener('click', () => showCountryCard(countryId));
     } else {
       stamp.innerHTML = `
         <div class="stamp-locked-icon">🔒</div>
-        <div class="stamp-level">Niv. ${lvl.id}</div>
+        <div class="stamp-level">${t('level')} ${lvl.id}</div>
       `;
     }
     grid.appendChild(stamp);
@@ -338,6 +338,11 @@ const MainMenu = {
     AudioEngine.init();
 
     // Language buttons
+    // Sync active state with current language detected on load
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('active', (b.dataset.lang || '').toUpperCase() === getLang());
+    });
+
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const lang = btn.dataset.lang;
